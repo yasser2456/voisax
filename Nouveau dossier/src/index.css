@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-arabic: "Cairo", "Tajawal", "IBM Plex Arabic", sans-serif;
+  --font-latin: "Plus Jakarta Sans", "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --voisax-accent: #0F4C5C;
+  --voisax-accent-hover: #0B3A47;
+  --voisax-coral: #E86A53;
+}
+
+html[data-accent="indigo"] {
+  --voisax-accent: #273B7A;
+  --voisax-accent-hover: #1E2E61;
+}
+
+html[data-accent="teal"] {
+  --voisax-accent: #0F4C5C;
+  --voisax-accent-hover: #0B3A47;
+}
+
+html[data-accent="coral"] {
+  --voisax-accent: #C84B31;
+  --voisax-accent-hover: #A63C25;
+}
+
+body {
+  font-family: var(--font-arabic), var(--font-latin);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[dir="ltr"] body {
+  font-family: var(--font-latin), var(--font-arabic);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html.high-contrast {
+  --voisax-accent: #0A3642;
+}
+html.dark.high-contrast {
+  --voisax-accent: #2DD4BF;
+}

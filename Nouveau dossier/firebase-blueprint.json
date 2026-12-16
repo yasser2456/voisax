@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated Voisax user profile, settings, plan, and usage counters.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "plan": { "type": "string", "enum": ["free", "pro"] },
+        "favorites": { "type": "array" },
+        "settings": { "type": "object" },
+        "usage": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "plan", "createdAt", "updatedAt"]
+    },
+    "Generation": {
+      "title": "Generation",
+      "description": "Metadata for a generated single-voice or duo-voice audio clip.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "type": { "type": "string", "enum": ["single", "duo", "batch"] },
+        "text": { "type": "string", "maxLength": 8000 },
+        "voiceIds": { "type": "array" },
+        "voiceNames": { "type": "array" },
+        "language": { "type": "string", "maxLength": 16 },
+        "durationSec": { "type": "number" },
+        "format": { "type": "string", "enum": ["mp3", "wav"] },
+        "waveform": { "type": "array" },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "title", "type", "text", "voiceIds", "voiceNames", "language", "durationSec", "format", "favorite", "createdAt", "updatedAt"]
+    },
+    "Draft": {
+      "title": "Draft",
+      "description": "Autosaved studio and duo workspace draft per user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studioText": { "type": "string", "maxLength": 10000 },
+        "duoInput": { "type": "string", "maxLength": 5000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "studioText", "duoInput", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user profile, settings, favorites, and usage quota tracking."
+    },
+    "/generations/{generationId}": {
+      "schema": { "$ref": "#/entities/Generation" },
+      "description": "User-owned generated audio metadata records."
+    },
+    "/drafts/{userId}": {
+      "schema": { "$ref": "#/entities/Draft" },
+      "description": "Autosaved Studio and Duo script drafts owned by the user."
+    }
+  }
+}

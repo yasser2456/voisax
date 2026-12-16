@@ -1,0 +1,6 @@
+{
+  "name": "Voisax",
+  "description": "AI human-voice generation studio with 44 expressive personas, Arabic-first RTL design, and Duo Voice dialogue synthesis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
